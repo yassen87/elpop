@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Apple Quest — لعبة تفاحة الحظ الترفيهية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --header-bg-top: #1a4b3c;
+      --header-bg-bot: #0f3026;
+      --wood-dark: #2c1408;
+      --wood-mid: #4a2410;
+      --wood-light: #6d3a1a;
+      --gold: #f5c95c;
+      --gold-dark: #b97d1a;
+      --green-bright: #5ce024;
+      --green-mid: #2ea814;
+      --green-dark: #186409;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #061814;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: #08201a;
+      box-shadow: 0 0 42px rgba(0, 0, 0, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      height: 52px;
+      padding: 0 12px;
+      background: linear-gradient(180deg, var(--header-bg-top) 0%, var(--header-bg-bot) 100%);
+      border-bottom: 1.5px solid rgba(245, 201, 92, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-apple-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff6b6b 0%, #c80e0e 65%, #6e0404 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff3c0 0%, #eab03c 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .balance-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #6ab223 0%, #487f12 100%);
+      border: 1px solid #9be050;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .balance-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #edfbd7;
+    }
+
+    .balance-amount {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      direction: ltr;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .reset-coins-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid rgba(245, 201, 92, 0.45);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffe699;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .reset-coins-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ================= GAME STAGE ================= */
+    .game-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 10px 10px;
+      gap: 8px;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(56, 178, 128, 0.32) 0%, transparent 55%),
+        radial-gradient(circle at 15% 75%, rgba(28, 118, 86, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 85% 70%, rgba(28, 118, 86, 0.25) 0%, transparent 50%),
+        linear-gradient(180deg, #0c352b 0%, #07221c 55%, #041511 100%);
+    }
+
+    /* Subtle fairy-tale fireflies */
+    .game-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 14% 20%, rgba(255, 240, 170, 0.7), transparent),
+        radial-gradient(2px 2px at 84% 26%, rgba(160, 255, 210, 0.65), transparent),
+        radial-gradient(2.5px 2.5px at 22% 64%, rgba(255, 235, 150, 0.55), transparent),
+        radial-gradient(2px 2px at 88% 58%, rgba(255, 240, 170, 0.6), transparent),
+        radial-gradient(2px 2px at 50% 10%, rgba(180, 255, 220, 0.5), transparent);
+      opacity: 0.85;
+    }
+
+    .stage-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      min-height: 30px;
+      z-index: 5;
+      direction: ltr;
+    }
+
+    .win-tracker-badge {
+      padding: 4px 12px;
+      background: linear-gradient(180deg, #1d1a14 0%, #090806 100%);
+      border: 1.5px solid #d5a94e;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(245, 201, 92, 0.22);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffe89e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .win-tracker-badge strong {
+      color: #7dff5c;
+      font-size: 13px;
+    }
+
+    .game-title-logo {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .title-gold {
+      background: linear-gradient(180deg, #fff4c4 0%, #e8ad38 55%, #a86214 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+    }
+
+    /* ================= WOODEN GAME BOARD ================= */
+    .board-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 7px 7px 8px;
+      border-radius: 11px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 3px,
+          rgba(0, 0, 0, 0.08) 3px,
+          rgba(0, 0, 0, 0.08) 7px
+        ),
+        linear-gradient(180deg, #5e3015 0%, #3a1a0a 50%, #2b1206 100%);
+      border: 2.5px solid #240f05;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 198, 140, 0.25),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.7),
+        0 8px 22px rgba(0, 0, 0, 0.7);
+      z-index: 6;
+      direction: ltr;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      z-index: 8;
+    }
+
+    .circle-red-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #590a0a;
+      background: radial-gradient(circle at 32% 28%, #ff6b57 0%, #d91c1c 58%, #8f0909 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      font-family: Georgia, serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.45),
+        0 2px 6px rgba(0, 0, 0, 0.6);
+      flex-shrink: 0;
+    }
+
+    .circle-red-btn:active {
+      transform: scale(0.92);
+    }
+
+    .status-banner {
+      flex: 1;
+      height: 32px;
+      background: linear-gradient(180deg, #241007 0%, #170904 100%);
+      border: 1px solid #6b3b1c;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff6e5;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+      padding: 0 8px;
+      direction: rtl;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-banner.win-text {
+      color: #85ff66;
+      border-color: #46a828;
+    }
+
+    .status-banner.lose-text {
+      color: #ff8e8e;
+      border-color: #a82828;
+    }
+
+    /* 10x5 Grid */
+    .board-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #1b0b04;
+      padding: 4px;
+      border-radius: 6px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+      z-index: 4;
+    }
+
+    .board-row {
+      flex: 1;
+      min-height: 30px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr) 1.38fr;
+      gap: 3px;
+      border-radius: 5px;
+      padding: 1px;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .board-row.active-row {
+      background: rgba(245, 201, 92, 0.24);
+      box-shadow: 0 0 10px rgba(245, 201, 92, 0.55);
+    }
+
+    .board-row.passed-row {
+      opacity: 0.92;
+    }
+
+    .wood-tile {
+      position: relative;
+      border: none;
+      border-radius: 4px;
+      cursor: default;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 2px,
+          rgba(90, 38, 10, 0.09) 2px,
+          rgba(90, 38, 10, 0.09) 5px
+        ),
+        linear-gradient(180deg, #e5a36a 0%, #cb7f46 52%, #a65c29 100%);
+      box-shadow:
+        inset 0 2px 1px rgba(255, 232, 198, 0.52),
+        inset 0 -2px 2px rgba(72, 31, 9, 0.72),
+        0 1px 2px rgba(0, 0, 0, 0.65);
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.2s ease;
+    }
+
+    .board-row.active-row .wood-tile {
+      cursor: pointer;
+      background:
+        linear-gradient(180deg, #f7bf7e 0%, #dc8f48 52%, #b56526 100%);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 245, 215, 0.72),
+        inset 0 -2px 2px rgba(90, 40, 8, 0.75),
+        0 0 6px rgba(255, 216, 102, 0.45);
+    }
+
+    .board-row.active-row .wood-tile:active {
+      transform: scale(0.92);
+    }
+
+    .wood-tile.revealed-good {
+      background: radial-gradient(circle at center, #3e6924 0%, #244014 100%) !important;
+      box-shadow: inset 0 0 8px rgba(120, 255, 90, 0.55) !important;
+      animation: popTile 0.22s ease;
+    }
+
+    .wood-tile.revealed-bad {
+      background: radial-gradient(circle at center, #6b1d1d 0%, #380d0d 100%) !important;
+      box-shadow: inset 0 0 8px rgba(255, 80, 80, 0.6) !important;
+      animation: shakeTile 0.3s ease;
+    }
+
+    .wood-tile.revealed-peek {
+      background: linear-gradient(180deg, #4b2d1b 0%, #2e190d 100%) !important;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75) !important;
+      opacity: 0.62;
+    }
+
+    @keyframes popTile {
+      0% { transform: scale(0.75); }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeTile {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+
+    /* Stone Multiplier Cell */
+    .multiplier-tile {
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1f2226;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.22), transparent 60%),
+        linear-gradient(180deg, #a7adb3 0%, #84898f 55%, #656a70 100%);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 2px rgba(32, 35, 38, 0.75),
+        0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .board-row.active-row .multiplier-tile {
+      background: linear-gradient(180deg, #ffe99e 0%, #e0a63a 55%, #a86c10 100%);
+      color: #241304;
+      box-shadow: 0 0 8px rgba(245, 201, 92, 0.75);
+    }
+
+    .board-row.passed-row .multiplier-tile {
+      background: linear-gradient(180deg, #7ee058 0%, #3ca01b 55%, #23680d 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Blossoms & Apples Decor */
+    .blossom {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #ffd84d 0 24%, #ff85a8 28% 58%, #ffc2d4 62% 100%);
+      box-shadow:
+        -5px -2px 0 -2px #ffb5cb,
+        5px -2px 0 -2px #ffb5cb,
+        -3px 5px 0 -2px #ffa6c1,
+        3px 5px 0 -2px #ffa6c1,
+        0 -5px 0 -2px #ffc8d8,
+        0 2px 4px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .b1 { top: 44px; left: -6px; }
+    .b2 { top: 130px; left: -7px; transform: scale(1.05); }
+    .b3 { bottom: 20px; left: -5px; }
+    .b4 { top: 52px; right: -6px; transform: scale(0.9); }
+    .b5 { bottom: 84px; right: -7px; }
+    .b6 { bottom: 12px; right: -4px; }
+
+    /* ================= BOTTOM WOODEN CONTROL DOCK ================= */
+    .control-dock {
+      position: relative;
+      padding: 9px 9px 10px;
+      border-radius: 11px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 4px,
+          rgba(0, 0, 0, 0.08) 4px,
+          rgba(0, 0, 0, 0.08) 9px
+        ),
+        linear-gradient(180deg, #542a12 0%, #331607 60%, #240e04 100%);
+      border: 2.5px solid #1e0b03;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 198, 140, 0.24),
+        0 6px 18px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 7;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    .dock-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bet-input-wrap {
+      flex: 1;
+      height: 44px;
+      background: linear-gradient(180deg, #f8eed9 0%, #e7d5b2 100%);
+      border: 2px solid #754a24;
+      border-radius: 7px;
+      box-shadow: inset 0 2px 4px rgba(74, 42, 16, 0.35);
+      display: flex;
+      align-items: center;
+      padding: 0 6px 0 10px;
+      gap: 4px;
+    }
+
+    .bet-input-wrap.disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .bet-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 900;
+      color: #241307;
+      outline: none;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .bet-input::-webkit-inner-spin-button,
+    .bet-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .bet-unit {
+      font-size: 11px;
+      font-weight: 800;
+      color: #7c5228;
+      flex-shrink: 0;
+    }
+
+    .clear-bet-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: #2c1507;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .start-play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 4px solid #8f969e;
+      background: radial-gradient(circle at 35% 28%, #9dff54 0%, #39c716 48%, #1a7a08 100%);
+      box-shadow:
+        inset 0 3px 5px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 6px rgba(10, 56, 4, 0.7),
+        0 0 0 2px #263022,
+        0 4px 12px rgba(0, 0, 0, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .start-play-btn:active {
+      transform: scale(0.92);
+    }
+
+    .play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 4px;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 19px solid #ffffff;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .collect-btn {
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 2.5px solid #ffe89e;
+      background: linear-gradient(180deg, #ffcf4d 0%, #d48914 60%, #995806 100%);
+      color: #211002;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 207, 77, 0.55), 0 3px 8px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      transition: transform 0.12s ease;
+    }
+
+    .collect-btn:active {
+      transform: scale(0.94);
+    }
+
+    .collect-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .collect-amount {
+      font-size: 12px;
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .stone-presets {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .stone-presets.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .stone-btn {
+      height: 35px;
+      border: 1.5px solid #44484d;
+      border-radius: 5px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.25), transparent 60%),
+        linear-gradient(180deg, #a7adb3 0%, #7d838a 52%, #5b6066 100%);
+      color: #1c1f23;
+      font-size: 14px;
+      font-weight: 900;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 2px rgba(24, 26, 28, 0.75),
+        0 2px 4px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .stone-btn.active {
+      border-color: #f5c95c;
+      color: #241304;
+      background: linear-gradient(180deg, #ffe799 0%, #e0a63a 55%, #b57718 100%);
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.7), 0 0 10px rgba(245, 201, 92, 0.55);
+    }
+
+    /* ================= MODALS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 14, 11, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .wood-modal {
+      position: relative;
+      width: 100%;
+      max-width: 345px;
+      padding: 22px 18px 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #562b12 0%, #341708 55%, #240e04 100%);
+      border: 2.5px solid #d5a94e;
+      box-shadow: inset 0 2px 3px rgba(255, 215, 145, 0.3), 0 14px 36px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .modal-icon {
+      font-size: 42px;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffe699;
+      margin-bottom: 8px;
+    }
+
+    .modal-message {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #f7ead8;
+      margin-bottom: 14px;
+    }
+
+    .modal-ok-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 9px;
+      border: 2px solid #9ef05a;
+      background: linear-gradient(180deg, #56d422 0%, #2a9110 60%, #1a6607 100%);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fun-note {
+      font-size: 11px;
+      color: #b7d7ca;
+      text-align: center;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    @media (max-height: 670px) {
+      .top-header { height: 44px; }
+      .game-stage { padding: 6px 8px 8px; gap: 6px; }
+      .board-row { min-height: 25px; }
+      .start-play-btn { width: 48px; height: 48px; }
+      .bet-input-wrap { height: 40px; }
+      .stone-btn { height: 31px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <span class="brand-apple-icon" aria-hidden="true">🍎</span>
+        <span class="brand-title">تفاحة الحظ</span>
+      </div>
+
+      <div class="header-right">
+        <div class="balance-pill" title="النقاط الافتراضية">
+          <span class="balance-label">النقاط</span>
+          <span class="balance-amount" id="balanceDisplay">30</span>
+        </div>
+        <button class="reset-coins-btn" id="resetCoinsBtn" type="button" title="إعادة تعبئة النقاط المجانية" aria-label="إعادة تعبئة النقاط">
+          ↻
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="game-stage">
+      <div class="stage-top-bar">
+        <div class="win-tracker-badge">
+          <span>WIN:</span>
+          <strong id="currentWinDisplay">0</strong>
+        </div>
+        <div class="game-title-logo">
+          <span class="title-gold">APPLE QUEST</span>
+        </div>
+      </div>
+
+      <!-- Wooden Game Board -->
+      <section class="board-wrapper" aria-label="لوحة لعبة تفاحة الحظ">
+        <span class="blossom b1" aria-hidden="true"></span>
+        <span class="blossom b2" aria-hidden="true"></span>
+        <span class="blossom b3" aria-hidden="true"></span>
+        <span class="blossom b4" aria-hidden="true"></span>
+        <span class="blossom b5" aria-hidden="true"></span>
+        <span class="blossom b6" aria-hidden="true"></span>
+
+        <div class="board-header">
+          <button class="circle-red-btn" id="infoBtn" type="button" aria-label="طريقة اللعب">i</button>
+          <div class="status-banner" id="statusBanner">اختر عدد النقاط واضغط بدء</div>
+          <button class="circle-red-btn" id="soundBtn" type="button" aria-label="الصوت">🔇</button>
+        </div>
+
+        <div class="board-grid" id="boardGrid"></div>
+      </section>
+
+      <!-- Bottom Control Dock -->
+      <section class="control-dock" aria-label="أدوات التحكم">
+        <div class="dock-top-row">
+          <div class="bet-input-wrap" id="betInputWrap">
+            <input type="number" id="betInput" class="bet-input" value="1" min="1" inputmode="numeric" aria-label="نقاط الجولة" />
+            <span class="bet-unit">PTS</span>
+            <button class="clear-bet-btn" id="clearBetBtn" type="button" aria-label="مسح">&times;</button>
+          </div>
+
+          <div class="action-buttons">
+            <button class="start-play-btn" id="startBtn" type="button" aria-label="ابدأ اللعب">
+              <span class="play-triangle"></span>
+            </button>
+
+            <button class="collect-btn hidden" id="collectBtn" type="button" disabled>
+              <span>جمع النقاط</span>
+              <span class="collect-amount" id="collectAmount">0 PTS</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stone-presets" id="stonePresets">
+          <button class="stone-btn active" type="button" data-amount="1">1</button>
+          <button class="stone-btn" type="button" data-amount="2">2</button>
+          <button class="stone-btn" type="button" data-amount="3">3</button>
+          <button class="stone-btn" type="button" data-amount="5">5</button>
+          <button class="stone-btn" type="button" data-amount="10">10</button>
+          <button class="stone-btn" type="button" data-amount="25">25</button>
+        </div>
+
+        <p class="fun-note">لعبة ترفيهية مجانية بنقاط افتراضية فقط للتسلية</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Result / Info Modal -->
+  <div class="modal-overlay hidden" id="gameModal" role="dialog" aria-modal="true">
+    <div class="wood-modal" dir="rtl">
+      <div class="modal-icon" id="modalIcon">🍎</div>
+      <h2 class="modal-title" id="modalTitle">طريقة اللعب</h2>
+      <p class="modal-message" id="modalMessage"></p>
+      <button class="modal-ok-btn" id="modalOkBtn" type="button">حسناً</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // Apple Quest — Standalone Fair Random Casual Game
+    // =========================================================
+
+    const ROWS_CONFIG = [
+      { mult: 349.68, goodCount: 1 }, // Row 10 (top)
+      { mult: 69.93,  goodCount: 2 }, // Row 9
+      { mult: 27.97,  goodCount: 2 }, // Row 8
+      { mult: 11.18,  goodCount: 3 }, // Row 7
+      { mult: 6.71,   goodCount: 3 }, // Row 6
+      { mult: 4.02,   goodCount: 3 }, // Row 5
+      { mult: 2.41,   goodCount: 4 }, // Row 4
+      { mult: 1.93,   goodCount: 4 }, // Row 3
+      { mult: 1.54,   goodCount: 4 }, // Row 2
+      { mult: 1.23,   goodCount: 4 }, // Row 1 (bottom)
+    ];
+
+    const COLS = 5;
+    const INITIAL_POINTS = 30;
+
+    // Game State
+    let points = INITIAL_POINTS;
+    let isPlaying = false;
+    let currentBet = 1;
+    let activeRowIndex = ROWS_CONFIG.length - 1; // Starts at bottom row (9)
+    let currentWin = 0;
+    let boardLayout = []; // boardLayout[row][col] = true (good apple) | false (rotten apple)
+    let isMuted = true;
+    let audioCtx = null;
+
+    // DOM Elements
+    const boardGrid = document.getElementById('boardGrid');
+    const balanceDisplay = document.getElementById('balanceDisplay');
+    const currentWinDisplay = document.getElementById('currentWinDisplay');
+    const statusBanner = document.getElementById('statusBanner');
+    const betInput = document.getElementById('betInput');
+    const betInputWrap = document.getElementById('betInputWrap');
+    const clearBetBtn = document.getElementById('clearBetBtn');
+    const stonePresets = document.getElementById('stonePresets');
+    const stoneButtons = document.querySelectorAll('.stone-btn');
+    const startBtn = document.getElementById('startBtn');
+    const collectBtn = document.getElementById('collectBtn');
+    const collectAmount = document.getElementById('collectAmount');
+    const soundBtn = document.getElementById('soundBtn');
+    const infoBtn = document.getElementById('infoBtn');
+    const resetCoinsBtn = document.getElementById('resetCoinsBtn');
+
+    // Modal
+    const gameModal = document.getElementById('gameModal');
+    const modalIcon = document.getElementById('modalIcon');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalOkBtn = document.getElementById('modalOkBtn');
+
+    // ---- Sound Effects (Web Audio API) ----
+    function playTone(freq = 520, duration = 0.08, type = 'sine') {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function playWinChime() {
+      playTone(587, 0.09, 'sine');
+      setTimeout(() => playTone(784, 0.11, 'sine'), 80);
+    }
+
+    function playLoseTone() {
+      playTone(260, 0.15, 'sawtooth');
+      setTimeout(() => playTone(185, 0.22, 'sawtooth'), 120);
+    }
+
+    // ---- Helpers ----
+    function formatNum(num) {
+      return Number.isInteger(num) ? String(num) : num.toFixed(2);
+    }
+
+    function updateBalanceUI() {
+      balanceDisplay.textContent = formatNum(points);
+      currentWinDisplay.textContent = formatNum(currentWin);
+    }
+
+    function setStatus(text, type = '') {
+      statusBanner.textContent = text;
+      statusBanner.classList.remove('win-text', 'lose-text');
+      if (type) statusBanner.classList.add(type);
+    }
+
+    function showModal(icon, title, message) {
+      modalIcon.textContent = icon;
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      gameModal.classList.remove('hidden');
+    }
+
+    function hideModal() {
+      gameModal.classList.add('hidden');
+    }
+
+    // ---- Fair Random Board Generation (Fisher-Yates Shuffle) ----
+    function generateFairBoard() {
+      boardLayout = ROWS_CONFIG.map(({ goodCount }) => {
+        const row = [];
+        for (let i = 0; i < COLS; i++) {
+          row.push(i < goodCount);
+        }
+        for (let i = row.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [row[i], row[j]] = [row[j], row[i]];
+        }
+        return row;
+      });
+    }
+
+    // ---- Render Board ----
+    function buildBoardUI() {
+      boardGrid.innerHTML = '';
+      ROWS_CONFIG.forEach((cfg, rowIdx) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'board-row';
+        rowEl.dataset.rowIdx = String(rowIdx);
+
+        for (let colIdx = 0; colIdx < COLS; colIdx++) {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'wood-tile';
+          tile.dataset.rowIdx = String(rowIdx);
+          tile.dataset.colIdx = String(colIdx);
+          tile.addEventListener('click', () => handleTileClick(rowIdx, colIdx, tile));
+          rowEl.appendChild(tile);
+        }
+
+        const multEl = document.createElement('div');
+        multEl.className = 'multiplier-tile';
+        multEl.textContent = `x${cfg.mult}`;
+        rowEl.appendChild(multEl);
+
+        boardGrid.appendChild(rowEl);
+      });
+    }
+
+    function highlightActiveRow() {
+      const rows = boardGrid.querySelectorAll('.board-row');
+      rows.forEach((rowEl, idx) => {
+        rowEl.classList.remove('active-row');
+        if (isPlaying && idx === activeRowIndex) {
+          rowEl.classList.add('active-row');
+        }
+      });
+    }
+
+    function revealRow(rowIdx, chosenCol = -1) {
+      const rowEl = boardGrid.querySelector(`.board-row[data-row-idx="${rowIdx}"]`);
+      if (!rowEl) return;
+      const tiles = rowEl.querySelectorAll('.wood-tile');
+      tiles.forEach((tile, colIdx) => {
+        const isGood = boardLayout[rowIdx][colIdx];
+        if (colIdx === chosenCol) {
+          tile.textContent = isGood ? '🍎' : '🍏';
+          tile.classList.add(isGood ? 'revealed-good' : 'revealed-bad');
+        } else {
+          tile.textContent = isGood ? '🍎' : '🪱';
+          tile.classList.add('revealed-peek');
+        }
+      });
+    }
+
+    function revealRemainingBoard() {
+      for (let r = activeRowIndex - 1; r >= 0; r--) {
+        revealRow(r, -1);
+      }
+    }
+
+    // ---- Game Flow ----
+    function startGame() {
+      const betVal = Number(betInput.value);
+      if (!betVal || betVal < 1) {
+        setStatus('أدخل عدد نقاط صحيح للبدء', 'lose-text');
+        return;
+      }
+      if (betVal > points) {
+        showModal(
+          '🔄',
+          'النقاط غير كافية',
+          'نقاطك الحالية أقل من قيمة الجولة. يمكنك تقليل النقاط أو الضغط على زر (↻) بالأعلى لإعادة تعبئة 30 نقطة مجانية!'
+        );
+        return;
+      }
+
+      playTone(620, 0.08, 'sine');
+      points = Number((points - betVal).toFixed(2));
+      currentBet = betVal;
+      currentWin = 0;
+      isPlaying = true;
+      activeRowIndex = ROWS_CONFIG.length - 1;
+
+      generateFairBoard();
+      buildBoardUI();
+      highlightActiveRow();
+      updateBalanceUI();
+
+      // Toggle controls
+      betInputWrap.classList.add('disabled');
+      stonePresets.classList.add('disabled');
+      startBtn.classList.add('hidden');
+      collectBtn.classList.remove('hidden');
+      collectBtn.disabled = true;
+      collectAmount.textContent = '0 PTS';
+
+      setStatus('اختر مربعاً من الصف المضيء 🍎');
+    }
+
+    function handleTileClick(rowIdx, colIdx, tileEl) {
+      if (!isPlaying) {
+        setStatus('اضغط زر البدء الأخضر لبدء جولة جديدة');
+        playTone(350, 0.05, 'triangle');
+        return;
+      }
+      if (rowIdx !== activeRowIndex) return;
+
+      const isGood = boardLayout[rowIdx][colIdx];
+      revealRow(rowIdx, colIdx);
+
+      const rowEl = boardGrid.querySelector(`.board-row[data-row-idx="${rowIdx}"]`);
+
+      if (isGood) {
+        playWinChime();
+        rowEl.classList.add('passed-row');
+        const mult = ROWS_CONFIG[rowIdx].mult;
+        currentWin = Number((currentBet * mult).toFixed(2));
+        updateBalanceUI();
+
+        collectBtn.disabled = false;
+        collectAmount.textContent = `${formatNum(currentWin)} PTS`;
+
+        if (activeRowIndex === 0) {
+          // Reached the top row!
+          finishRoundWin(true);
+        } else {
+          activeRowIndex -= 1;
+          highlightActiveRow();
+          setStatus(`تفاحة سليمة! ربحك الحالي ${formatNum(currentWin)} نقطة`, 'win-text');
+        }
+      } else {
+        // Hit a rotten apple
+        playLoseTone();
+        revealRemainingBoard();
+        isPlaying = false;
+        currentWin = 0;
+        highlightActiveRow();
+        updateBalanceUI();
+        resetControlsUI();
+        setStatus('تفاحة تالفة! حاول مرة أخرى في جولة جديدة', 'lose-text');
+      }
+    }
+
+    function finishRoundWin(reachedTop = false) {
+      if (!isPlaying || currentWin <= 0) return;
+
+      playWinChime();
+      const wonAmount = currentWin;
+      points = Number((points + wonAmount).toFixed(2));
+      isPlaying = false;
+      revealRemainingBoard();
+      highlightActiveRow();
+      resetControlsUI();
+      updateBalanceUI();
+
+      setStatus(`أحسنت! تم إضافة +${formatNum(wonAmount)} نقطة لرصيدك`, 'win-text');
+
+      if (reachedTop) {
+        showModal(
+          '🏆',
+          'مبروك! وصلت للقمة!',
+          `أتممت جميع الصفوف بنجاح وحصلت على ${formatNum(wonAmount)} نقطة افتراضية!`
+        );
+      }
+    }
+
+    function resetControlsUI() {
+      betInputWrap.classList.remove('disabled');
+      stonePresets.classList.remove('disabled');
+      startBtn.classList.remove('hidden');
+      collectBtn.classList.add('hidden');
+      collectBtn.disabled = true;
+    }
+
+    // ---- Bet Input & Presets ----
+    function syncActiveStone(val) {
+      stoneButtons.forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.amount) === Number(val));
+      });
+    }
+
+    function setBet(amount) {
+      if (isPlaying) return;
+      const num = Math.max(1, Math.floor(Number(amount) || 1));
+      betInput.value = String(num);
+      syncActiveStone(num);
+    }
+
+    stoneButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playTone(580, 0.04, 'sine');
+        setBet(btn.dataset.amount);
+      });
+    });
+
+    betInput.addEventListener('input', () => {
+      syncActiveStone(betInput.value);
+    });
+
+    clearBetBtn.addEventListener('click', () => {
+      if (isPlaying) return;
+      betInput.value = '';
+      syncActiveStone(null);
+      betInput.focus();
+    });
+
+    // ---- Header & Modal Events ----
+    startBtn.addEventListener('click', startGame);
+    collectBtn.addEventListener('click', () => finishRoundWin(false));
+
+    soundBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      soundBtn.textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) playTone(720, 0.08, 'sine');
+    });
+
+    infoBtn.addEventListener('click', () => {
+      showModal(
+        '🍎',
+        'طريقة لعب تفاحة الحظ',
+        'اختر عدد النقاط واضغط على زر البدء الأخضر، ثم اختر مربعاً في الصف المضيء للعثور على التفاحة السليمة ومضاعفة نقاطك حتى x349.68. يمكنك الضغط على "جمع النقاط" في أي وقت لإضافة أرباحك إلى رصيدك بالأعلى.'
+      );
+    });
+
+    resetCoinsBtn.addEventListener('click', () => {
+      if (isPlaying) return;
+      points = INITIAL_POINTS;
+      currentWin = 0;
+      updateBalanceUI();
+      setStatus('تم إعادة تعبئة 30 نقطة مجانية!', 'win-text');
+      playWinChime();
+    });
+
+    modalOkBtn.addEventListener('click', hideModal);
+    gameModal.addEventListener('click', (e) => {
+      if (e.target === gameModal) hideModal();
+    });
+
+    // ---- Init ----
+    updateBalanceUI();
+    buildBoardUI();
+    setBet(1);
+  </script>
+</body>
+</html>
