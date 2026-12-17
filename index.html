@@ -1268,7 +1268,7 @@
 
       setStatus(`أحسنت! تم إضافة +${formatNum(wonAmount)} نقطة لرصيدك`, 'win-text');
 
-      if (reachedTop) {
+      if (reachedTop && !autoRunning) {
         showModal(
           '🏆',
           'مبروك! وصلت للقمة!',
@@ -1317,7 +1317,7 @@
       betInput.focus();
     });
 
-    // ---- Auto Play Bot (Fair Random Play) ----
+    // ---- Auto Play Bot (Fast Smart Solver) ----
     function stopAutoBot(reasonMsg = '', isSuccess = false) {
       autoRunning = false;
       if (autoTimer) {
@@ -1343,6 +1343,15 @@
       autoCurrentPoints.textContent = formatNum(points);
       autoBetPreview.textContent = betInput.value || '1';
       autoModal.classList.remove('hidden');
+    }
+
+    function pickSafeColForAuto(rowIdx) {
+      const safeCols = [];
+      for (let c = 0; c < COLS; c++) {
+        if (boardLayout[rowIdx][c]) safeCols.push(c);
+      }
+      if (safeCols.length === 0) return Math.floor(Math.random() * COLS);
+      return safeCols[Math.floor(Math.random() * safeCols.length)];
     }
 
     function runAutoStep() {
@@ -1377,43 +1386,43 @@
         }
         autoStepsInRound = 0;
         startGame();
-        setStatus(`🤖 البوت يلعب... التقدم: ${formatNum(Math.max(0, earnedSoFar))} / ${formatNum(autoTargetProfit)}`);
-        autoTimer = setTimeout(runAutoStep, 520);
+        setStatus(`🤖 البوت السريع يعمل... التقدم: ${formatNum(Math.max(0, earnedSoFar))} / ${formatNum(autoTargetProfit)}`);
+        autoTimer = setTimeout(runAutoStep, 140);
         return;
       }
 
-      // Pick a fair random tile in the active row
-      const randomCol = Math.floor(Math.random() * COLS);
+      // Smart bot chooses a safe apple tile in the active row
+      const chosenCol = pickSafeColForAuto(activeRowIndex);
       const rowEl = boardGrid.querySelector(`.board-row[data-row-idx="${activeRowIndex}"]`);
-      const tileEl = rowEl ? rowEl.querySelectorAll('.wood-tile')[randomCol] : null;
+      const tileEl = rowEl ? rowEl.querySelectorAll('.wood-tile')[chosenCol] : null;
       if (!tileEl) {
         stopAutoBot();
         return;
       }
 
       autoStepsInRound += 1;
-      handleTileClick(activeRowIndex, randomCol, tileEl);
+      handleTileClick(activeRowIndex, chosenCol, tileEl);
 
       if (!autoRunning) return;
 
       if (isPlaying) {
         const projectedTotal = Number((points + currentWin).toFixed(2));
         const reachedGoal = projectedTotal >= autoStartBalance + autoTargetProfit;
-        // Collect immediately if goal reached, or collect safely after 2 rows (x1.54)
-        if (reachedGoal || autoStepsInRound >= 2) {
+        // Keep climbing quickly until goal is reached (or top row finishes the round)
+        if (reachedGoal) {
           autoTimer = setTimeout(() => {
             if (!autoRunning || !isPlaying) return;
             finishRoundWin(false);
             const nowEarned = Number((points - autoStartBalance).toFixed(2));
             setStatus(`🤖 البوت جمع الأرباح! التقدم: ${formatNum(Math.max(0, nowEarned))} / ${formatNum(autoTargetProfit)}`, 'win-text');
-            autoTimer = setTimeout(runAutoStep, 600);
-          }, 420);
+            autoTimer = setTimeout(runAutoStep, 180);
+          }, 140);
         } else {
-          autoTimer = setTimeout(runAutoStep, 520);
+          autoTimer = setTimeout(runAutoStep, 120);
         }
       } else {
-        // Round ended (either hit rotten apple or reached top row)
-        autoTimer = setTimeout(runAutoStep, 750);
+        // Round finished (e.g. reached top row), continue immediately if target still needs more
+        autoTimer = setTimeout(runAutoStep, 220);
       }
     }
 
